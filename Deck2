@@ -1,0 +1,78 @@
+#Task 12 
+name = input().strip()
+year = int(input().strip())
+city = input().strip()
+
+student = {"name": name, "year": year}
+student["year"] += 1
+student["city"] = city
+
+print(student)
+
+#Task 13
+
+n = int(input().strip())
+revenues = {}
+
+for _ in range(n):
+    product, amount = input().split()
+    revenues[product] = int(amount)
+
+print(sum(revenues.values()))
+for product, amount in revenues.items():
+    if amount > 100:
+        print(product)
+
+#Task 14
+
+words = input().lower().split()
+counts = {}
+
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+print(counts)
+
+#Task 15
+
+n = int(input().strip())
+groups = {}
+
+for _ in range(n):
+    person, city = input().split()
+    if city not in groups:
+        groups[city] = []
+    groups[city].append(person)
+
+print(groups)
+
+#Task 16 
+
+a = {"pen": 2, "book": 1}
+b = {"book": 3, "bag": 5}
+
+merged = a.copy()
+for item, qty in b.items():
+    merged[item] = merged.get(item, 0) + qty
+
+print(merged)
+print(a)
+print(b)
+
+#Task 17
+
+n = int(input().strip())
+gradebook = {}
+
+for _ in range(n):
+    parts = input().split()
+    name = parts[0]
+    gradebook[name] = [int(score) for score in parts[1:]]
+
+for name, grades in gradebook.items():
+    if grades:
+        print(name, max(grades))
+    else:
+        print(name, "No grades")
+
+

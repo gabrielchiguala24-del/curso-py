@@ -1,0 +1,51 @@
+#Task 12
+
+s = input()
+k = int(input())
+
+print(s[k:] + s[:k])
+
+#Task 13
+
+email = input()
+at_index = email.find("@")
+
+print(email[:at_index])
+print(email[at_index + 1:])
+
+#Task 14 
+
+path = input()
+filename = path.split("/")[-1]
+dot_index = filename.rfind(".")
+
+print(filename[:dot_index])
+print(filename[dot_index + 1:])
+
+#Task 15
+
+s = input()
+c = input()
+
+print(s.replace(c, ""))
+
+#Task 16
+
+s = input()
+part = input()
+
+count = 0
+pos = s.find(part)
+while pos != -1:
+    count += 1
+    pos = s.find(part, pos + 1)
+
+print(count)
+
+#Task 17
+
+line = input()
+items = [item.strip() for item in line.split(";") if item.strip()]
+
+print(" / ".join(items[::-1]))
+

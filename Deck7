@@ -1,0 +1,103 @@
+#Block A
+
+# A1. Ask for five numbers and print the smallest, largest and sum.
+nums = [int(input(f"Enter number {i + 1}: ")) for i in range(5)]
+print("Smallest:", min(nums))
+print("Largest:", max(nums))
+print("Sum:", sum(nums))
+
+# A2. Replace every negative value with 0 in an existing list.
+values = [3, -1, 7, 0, -4, 9]
+for i in range(len(values)):
+    if values[i] < 0:
+        values[i] = 0
+print("Clamped in place:", values)
+
+# A3. Reverse the ORDER of a list using a slice; do not change the source.
+source = [10, 20, 30, 40]
+reversed_copy = source[::-1]
+print("Reversed:", reversed_copy)
+print("Source:", source)
+
+#Block B · Stretch
+
+# B1. Given a list of names, keep only names with at least 5 letters, preserving their order.
+names = ["Ann", "Maria", "Kate", "Elizabeth", "Leo"]
+long_names = [name for name in names if len(name) >= 5]
+print("At least 5 letters:", long_names)
+
+# B2. Merge two sorted number lists into one sorted result using indices and loops (no sorted()).
+list_a = [1, 3, 7, 9]
+list_b = [2, 3, 8]
+merged = []
+i, j = 0, 0
+
+while i < len(list_a) and j < len(list_b):
+    if list_a[i] <= list_b[j]:
+        merged.append(list_a[i])
+        i += 1
+    else:
+        merged.append(list_b[j])
+        j += 1
+
+while i < len(list_a):
+    merged.append(list_a[i])
+    i += 1
+
+while j < len(list_b):
+    merged.append(list_b[j])
+    j += 1
+
+print("Merged:", merged)
+
+#Block C · Project 
+
+reading_list = ["Dune", "1984", "Neuromancer"]
+
+while True:
+    command = input("\nCommand (add, remove, move, list, exit): ").strip().lower()
+
+    if command == "exit":
+        break
+
+    elif command == "list":
+        if not reading_list:
+            print("Reading list is empty.")
+        else:
+            for idx, title in enumerate(reading_list):
+                print(f"{idx}: {title}")
+
+    elif command == "add":
+        title = input("Book title: ").strip()
+        if not title:
+            print("Title cannot be empty.")
+        elif any(existing.lower() == title.lower() for existing in reading_list):
+            print("Duplicate title ignored.")
+        else:
+            reading_list.append(title)
+            print(f"Added '{title}'.")
+
+    elif command == "remove":
+        title = input("Title to remove: ").strip()
+        if title in reading_list:
+            reading_list.remove(title)
+            print(f"Removed '{title}'.")
+        else:
+            print("Title not found.")
+
+    elif command == "move":
+        if len(reading_list) < 2:
+            print("Need at least two books to move.")
+            continue
+        old_pos = int(input(f"Current index (0 to {len(reading_list) - 1}): "))
+        new_pos = int(input(f"Target index (0 to {len(reading_list) - 1}): "))
+        if 0 <= old_pos < len(reading_list) and 0 <= new_pos < len(reading_list):
+            moved_book = reading_list.pop(old_pos)
+            reading_list.insert(new_pos, moved_book)
+            print(f"Moved '{moved_book}' to position {new_pos}.")
+        else:
+            print("Invalid index.")
+
+    else:
+        print("Unknown command.")
+

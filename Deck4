@@ -1,0 +1,89 @@
+#Task 12
+
+n = int(input().strip())
+nums = tuple(int(x) for x in input().split())
+target = int(input().strip())
+
+first_idx = nums.index(target) if target in nums else -1
+
+print(f"Ends: {nums[0]} {nums[-1]}")
+print(f"Middle: {nums[1:-1]}")
+print(f"Count: {nums.count(target)}")
+print(f"First index: {first_idx}")
+print(f"Original: {nums}")
+
+#Task 13
+
+n = int(input().strip())
+records = []
+
+for _ in range(n):
+    name, score = input().split()
+    records.append((name, int(score)))
+
+top_score = max(score for _, score in records)
+top_students = [name for name, score in records if score == top_score]
+
+print(f"Top score: {top_score}")
+print(f"Top students: {top_students}")
+
+#Task 14
+
+guests = set(input().split())
+n = int(input().strip())
+
+for _ in range(n):
+    cmd, name = input().split()
+    if cmd == "ADD":
+        guests.add(name)
+    elif cmd == "DISCARD":
+        guests.discard(name)
+    elif cmd == "REMOVE":
+        guests.remove(name)
+    elif cmd == "HAS":
+        print(f"HAS {name}: {name in guests}")
+
+print(f"Final: {sorted(guests)}")
+
+#Task 15
+
+words_a = set(input().lower().split())
+words_b = set(input().lower().split())
+
+common = sorted(words_a & words_b)
+combined = words_a | words_b
+
+overlap = 100.0 if not combined else 100 * len(common) / len(combined)
+
+print(f"Common: {common}")
+print(f"Overlap: {overlap:.1f}%")
+
+#Task 16
+
+group_a = set(input().split())
+group_b = set(input().split())
+group_c = set(input().split())
+
+all_three = sorted(group_a & group_b & group_c)
+only_a = sorted(group_a - group_b - group_c)
+
+print(f"All three: {all_three}")
+print(f"Only A: {only_a}")
+
+#Task 17
+
+n = int(input().strip())
+unique_routes = set()
+
+for _ in range(n):
+    a, b = input().split()
+    route = (a, b) if a <= b else (b, a)
+    unique_routes.add(route)
+
+duplicates = n - len(unique_routes)
+
+print(f"Routes: {sorted(unique_routes)}")
+print(f"Duplicates: {duplicates}")
+
+
+

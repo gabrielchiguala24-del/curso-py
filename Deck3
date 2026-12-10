@@ -1,0 +1,57 @@
+#Homework 14
+
+# H14.1 / Update a record
+student = {"name": "Mia", "year": 1}
+student["year"] = 2
+student["city"] = "Kazan"
+print(student)
+
+# H14.2 / Total points
+points = {"Ann": 12, "Bob": 8, "Cy": 15}
+total = sum(points.values())
+top_players = [name for name, score in points.items() if score > 10]
+print(f"{total}; {', '.join(top_players)}")
+
+# H14.3 / Word counter
+text = "Hi hi bye"
+counts = {}
+for word in text.lower().split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+
+#Homework 14 Extensions
+
+# H14.4 / Reverse a directory
+city_by_person = {"Ann": "A", "Bob": "B", "Cy": "A"}
+people_by_city = {}
+
+for person, city in city_by_person.items():
+    if city not in people_by_city:
+        people_by_city[city] = []
+    people_by_city[city].append(person)
+
+print(people_by_city)
+
+# H14.5 / Merge stock
+stock_a = {"a": 2, "b": 1}
+stock_b = {"b": 3, "c": 5}
+
+merged_stock = stock_a.copy()
+for item, qty in stock_b.items():
+    merged_stock[item] = merged_stock.get(item, 0) + qty
+
+print(merged_stock)
+print(stock_a, stock_b)  # Originals unchanged
+
+# H14.6 / Highest grade
+gradebook = {
+    "s01": {"name": "Mia", "scores": [80, 90]},
+    "s02": {"name": "Leo", "scores": []},
+}
+
+for sid, record in gradebook.items():
+    if record["scores"]:
+        print(f"{record['name']}: {max(record['scores'])}")
+    else:
+        print(f"{record['name']}: No grades")
+

@@ -1,0 +1,225 @@
+#Task15.1 Rectangle area#
+width = int(input())
+height = int(input())
+area = width * height
+print(area)
+#Task 15.2 Format a name
+def format_name(first, last):
+    first = first.strip().title()
+    last = last.strip().title()
+    return first + " " + last
+
+
+name = format_name(" mia ", "LEE")
+print(f"Hello, {name}!")  # Hello, Mia Lee!
+
+#Task 15.3 · Discount calculation
+
+def final_price(price, percent=10):
+    return price - (price * percent / 100)
+
+
+print(final_price(100))               # 90.0 (default)
+print(final_price(100, 20))           # 80.0 (positional)
+print(final_price(price=100, percent=0))  # 100.0 (keyword / edge case)
+
+#Task 15.4 · Is the score valid?
+
+def is_valid_score(score):
+    return 0 <= score <= 100
+
+
+print(is_valid_score(0))    # True
+print(is_valid_score(100))  # True
+print(is_valid_score(-1))   # False
+print(is_valid_score(101))  # False
+
+#Task 15.5 · Average or None
+
+def average(scores):
+    if not scores:
+        return None
+    return sum(scores) / len(scores)
+
+
+print(average([80, 100]))  # 90.0
+print(average([]))         # None
+
+#Task 15.6 · Frequency function
+
+def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+print(count_words("Red red blue"))  # {'red': 2, 'blue': 1}
+print(count_words("red"))           # {'red': 1}
+
+#Task 15.7 · Update without mutating
+def with_bonus(scores, bonus):
+    return [min(s + bonus, 100) for s in scores]
+
+
+original = [80, 98]
+updated = with_bonus(original, 5)
+print(updated)   # [85, 100]
+print(original)  # [80, 98]
+
+#Task 15.8 · Return a grade summary
+
+def average(scores):
+    if not scores:
+        return None
+    return sum(scores) / len(scores)
+
+
+def summary(scores):
+    if not scores:
+        return {"count": 0, "average": None, "highest": None}
+    return {
+        "count": len(scores),
+        "average": average(scores),
+        "highest": max(scores),
+    }
+
+
+print(summary([80, 100]))  # {'count': 2, 'average': 90.0, 'highest': 100}
+print(summary([]))         # {'count': 0, 'average': None, 'highest': None}
+
+#Task 15.9
+
+def average(scores):
+    if not scores:
+        return None
+    return sum(scores) / len(scores)
+
+
+def add_student(students, sid, name):
+    sid = sid.strip()
+    name = name.strip()
+    if not sid or not name or sid in students:
+        return False
+    students[sid] = {"name": name, "scores": []}
+    return True
+
+
+def add_grade(students, sid, score):
+    if sid not in students:
+        return False
+    if not 0 <= score <= 100:
+        return False
+    students[sid]["scores"].append(score)
+    return True
+
+
+def report(students):
+    if not students:
+        print("No students")
+        return
+    for sid, record in students.items():
+        avg = average(record["scores"])
+        if avg is None:
+            print(f"{sid} {record['name']} No grades")
+        else:
+            print(f"{sid} {record['name']} {avg:.1f}")
+
+
+def main():
+    students = {}
+    while True:
+        cmd = input("Command (1-Add student, 2-Add grade, 3-Report, 0-Exit): ").strip()
+        if cmd == "0":
+            break
+        elif cmd == "1":
+            sid = input("ID: ")
+            name = input("Name: ")
+            if not add_student(students, sid, name):
+                print("Invalid or duplicate ID")
+        elif cmd == "2":
+            sid = input("ID: ").strip()
+            score = int(input("Score: "))
+            if not add_grade(students, sid, score):
+                print("Unknown ID or invalid score")
+        elif cmd == "3":
+            report(students)
+        else:
+            print("Unknown command")
+
+
+if __name__ == "__main__":
+    main()
+
+#Homework Tasks
+
+# H15.1 / Temperature conversion
+def to_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+
+# H15.2 / Count positives
+def count_positive(nums):
+    count = 0
+    for n in nums:
+        if n > 0:
+            count += 1
+    return count
+
+
+# H15.3 / Greeting with default
+def greeting(name, prefix="Hello"):
+    return f"{prefix}, {name}!"
+
+
+# H15.4 / Prime test
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+
+# H15.5 / Merge word counts
+def merge_counts(a, b):
+    merged = a.copy()
+    for word, count in b.items():
+        merged[word] = merged.get(word, 0) + count
+    return merged
+
+
+# H15.6 / Find a student
+def find_student(students, sid):
+    return students.get(sid)
+
+
+if __name__ == "__main__":
+    # H15.1 tests
+    print(to_celsius(32))   # 0.0
+    print(to_celsius(212))  # 100.0
+
+    # H15.2 tests
+    print(count_positive([-1, 0, 3, 5]))  # 2
+    print(count_positive([]))             # 0
+
+    # H15.3 tests
+    print(greeting("Mia"))                   # Hello, Mia! (positional)
+    print(greeting(name="Leo", prefix="Hi")) # Hi, Leo! (keyword)
+
+    # H15.4 tests
+    print(is_prime(2))  # True
+    print(is_prime(1))  # False
+    print(is_prime(9))  # False
+
+    # H15.5 tests
+    print(merge_counts({"a": 2, "b": 1}, {"b": 3}))  # {'a': 2, 'b': 4}
+
+    # H15.6 tests
+    roster = {"s01": {"name": "Mia", "scores": [84, 91]}}
+    for target in ("s01", "s99"):
+        student = find_student(roster, target)
+        print(student["name"] if student else "Unknown ID")
+
+
